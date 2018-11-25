@@ -1,3 +1,7 @@
+**Demonstrates .NET application leveraging WCF for SOAP service: ICalculatorService
+
+Some details about CalculatorService and maybe a [link](./DnrCore/CalculatorService.cs)
+
 **Edit a file, create a new file, and clone from Bitbucket in under 2 minutes**
 
 When you're done, you can delete the content in this README and update the file with details for others getting started with your repository.
