@@ -1,0 +1,1307 @@
+{
+  "DnrCore.dll": {
+    "/home/lane/git/dotnetreact/DnrCore/Controllers/SOAPEndpointMiddleware.cs": {
+      "CustomMiddleware.SOAPEndpointMiddleware": {
+        "System.Object[] CustomMiddleware.SOAPEndpointMiddleware::GetRequestArguments(System.ServiceModel.Channels.Message,DnrCore.Controllers.OperationDescription)": {
+          "Lines": {
+            "134": 0,
+            "135": 0,
+            "136": 0,
+            "139": 0,
+            "140": 0,
+            "142": 0,
+            "144": 0,
+            "145": 0,
+            "146": 0,
+            "147": 0,
+            "148": 0,
+            "149": 0,
+            "150": 0,
+            "151": 0,
+            "152": 0,
+            "153": 0,
+            "154": 0,
+            "155": 0,
+            "156": 0
+          },
+          "Branches": [
+            {
+              "Line": 144,
+              "Offset": 199,
+              "EndOffset": 58,
+              "Path": 1,
+              "Ordinal": 7,
+              "Hits": 0
+            },
+            {
+              "Line": 146,
+              "Offset": 68,
+              "EndOffset": 70,
+              "Path": 0,
+              "Ordinal": 0,
+              "Hits": 0
+            },
+            {
+              "Line": 146,
+              "Offset": 68,
+              "EndOffset": 74,
+              "Path": 1,
+              "Ordinal": 1,
+              "Hits": 0
+            },
+            {
+              "Line": 146,
+              "Offset": 80,
+              "EndOffset": 82,
+              "Path": 0,
+              "Ordinal": 2,
+              "Hits": 0
+            },
+            {
+              "Line": 146,
+              "Offset": 80,
+              "EndOffset": 91,
+              "Path": 1,
+              "Ordinal": 3,
+              "Hits": 0
+            },
+            {
+              "Line": 148,
+              "Offset": 136,
+              "EndOffset": 138,
+              "Path": 0,
+              "Ordinal": 4,
+              "Hits": 0
+            },
+            {
+              "Line": 148,
+              "Offset": 136,
+              "EndOffset": 184,
+              "Path": 1,
+              "Ordinal": 5,
+              "Hits": 0
+            },
+            {
+              "Line": 144,
+              "Offset": 199,
+              "EndOffset": 204,
+              "Path": 0,
+              "Ordinal": 6,
+              "Hits": 0
+            }
+          ]
+        },
+        "System.Void CustomMiddleware.SOAPEndpointMiddleware::.ctor(Microsoft.AspNetCore.Http.RequestDelegate,System.Type,System.String,System.ServiceModel.Channels.MessageEncoder)": {
+          "Lines": {
+            "39": 0,
+            "40": 0,
+            "41": 0,
+            "42": 0,
+            "43": 0,
+            "44": 0,
+            "45": 0,
+            "46": 0,
+            "47": 0,
+            "48": 0,
+            "49": 0
+          },
+          "Branches": []
+        },
+        "System.Void CustomMiddleware.SOAPEndpointMiddleware::.cctor()": {
+          "Lines": {
+            "31": 0
+          },
+          "Branches": []
+        }
+      },
+      "CustomMiddleware.SOAPEndpointMiddleware/<>c__DisplayClass7_0": {
+        "System.Boolean CustomMiddleware.SOAPEndpointMiddleware/<>c__DisplayClass7_0::<Invoke>b__0(DnrCore.Controllers.OperationDescription)": {
+          "Lines": {
+            "86": 0
+          },
+          "Branches": []
+        }
+      },
+      "CustomMiddleware.SOAPEndpointMiddleware/<Invoke>d__7": {
+        "System.Void CustomMiddleware.SOAPEndpointMiddleware/<Invoke>d__7::MoveNext()": {
+          "Lines": {
+            "52": 0,
+            "53": 0,
+            "56": 0,
+            "57": 0,
+            "58": 0,
+            "60": 0,
+            "62": 0,
+            "63": 0,
+            "64": 0,
+            "65": 0,
+            "66": 0,
+            "67": 0,
+            "68": 0,
+            "70": 0,
+            "71": 0,
+            "72": 0,
+            "73": 0,
+            "74": 0,
+            "75": 0,
+            "76": 0,
+            "77": 0,
+            "78": 0,
+            "79": 0,
+            "80": 0,
+            "81": 0,
+            "82": 0,
+            "83": 0,
+            "85": 0,
+            "87": 0,
+            "88": 0,
+            "89": 0,
+            "90": 0,
+            "92": 0,
+            "95": 0,
+            "97": 0,
+            "99": 0,
+            "100": 0,
+            "101": 0,
+            "102": 0,
+            "103": 0,
+            "104": 0,
+            "105": 0,
+            "106": 0,
+            "107": 0,
+            "108": 0,
+            "109": 0,
+            "111": 0,
+            "112": 0,
+            "113": 0,
+            "114": 0,
+            "115": 0,
+            "116": 0,
+            "117": 0,
+            "118": 0,
+            "119": 0,
+            "120": 0,
+            "121": 0,
+            "122": 0,
+            "123": 0,
+            "124": 0,
+            "125": 0,
+            "127": 0,
+            "128": 0,
+            "129": 0,
+            "130": 0,
+            "131": 0
+          },
+          "Branches": [
+            {
+              "Line": 56,
+              "Offset": 72,
+              "EndOffset": 77,
+              "Path": 0,
+              "Ordinal": 0,
+              "Hits": 0
+            },
+            {
+              "Line": 65,
+              "Offset": 230,
+              "EndOffset": 232,
+              "Path": 0,
+              "Ordinal": 2,
+              "Hits": 0
+            },
+            {
+              "Line": 65,
+              "Offset": 230,
+              "EndOffset": 262,
+              "Path": 1,
+              "Ordinal": 3,
+              "Hits": 0
+            },
+            {
+              "Line": 79,
+              "Offset": 578,
+              "EndOffset": 580,
+              "Path": 0,
+              "Ordinal": 4,
+              "Hits": 0
+            },
+            {
+              "Line": 79,
+              "Offset": 578,
+              "EndOffset": 626,
+              "Path": 1,
+              "Ordinal": 5,
+              "Hits": 0
+            },
+            {
+              "Line": 87,
+              "Offset": 725,
+              "EndOffset": 727,
+              "Path": 0,
+              "Ordinal": 6,
+              "Hits": 0
+            },
+            {
+              "Line": 87,
+              "Offset": 725,
+              "EndOffset": 781,
+              "Path": 1,
+              "Ordinal": 7,
+              "Hits": 0
+            },
+            {
+              "Line": 111,
+              "Offset": 1053,
+              "EndOffset": 1055,
+              "Path": 0,
+              "Ordinal": 8,
+              "Hits": 0
+            },
+            {
+              "Line": 111,
+              "Offset": 1053,
+              "EndOffset": 1059,
+              "Path": 1,
+              "Ordinal": 9,
+              "Hits": 0
+            },
+            {
+              "Line": 111,
+              "Offset": 1065,
+              "EndOffset": 1067,
+              "Path": 0,
+              "Ordinal": 10,
+              "Hits": 0
+            },
+            {
+              "Line": 111,
+              "Offset": 1065,
+              "EndOffset": 1089,
+              "Path": 1,
+              "Ordinal": 11,
+              "Hits": 0
+            },
+            {
+              "Line": 56,
+              "Offset": 72,
+              "EndOffset": 1563,
+              "Path": 1,
+              "Ordinal": 1,
+              "Hits": 0
+            },
+            {
+              "Line": 129,
+              "Offset": 1637,
+              "EndOffset": 1639,
+              "Path": 0,
+              "Ordinal": 12,
+              "Hits": 0
+            },
+            {
+              "Line": 129,
+              "Offset": 1637,
+              "EndOffset": 1706,
+              "Path": 1,
+              "Ordinal": 13,
+              "Hits": 0
+            }
+          ]
+        }
+      }
+    },
+    "/home/lane/git/dotnetreact/DnrCore/Controllers/SOAPEndpointExtensions.cs": {
+      "Microsoft.AspNetCore.Builder.SOAPEndpointExtensions": {
+        "Microsoft.AspNetCore.Builder.IApplicationBuilder Microsoft.AspNetCore.Builder.SOAPEndpointExtensions::UseSOAPEndpoint(Microsoft.AspNetCore.Builder.IApplicationBuilder,System.String,System.ServiceModel.Channels.MessageEncoder)": {
+          "Lines": {
+            "24": 0,
+            "30": 0,
+            "31": 0,
+            "32": 0,
+            "33": 0,
+            "34": 0,
+            "35": 0,
+            "37": 0,
+            "39": 0,
+            "40": 0
+          },
+          "Branches": [
+            {
+              "Line": 32,
+              "Offset": 41,
+              "EndOffset": 43,
+              "Path": 0,
+              "Ordinal": 0,
+              "Hits": 0
+            },
+            {
+              "Line": 32,
+              "Offset": 41,
+              "EndOffset": 72,
+              "Path": 1,
+              "Ordinal": 1,
+              "Hits": 0
+            }
+          ]
+        },
+        "Microsoft.AspNetCore.Builder.IApplicationBuilder Microsoft.AspNetCore.Builder.SOAPEndpointExtensions::UseSOAPEndpoint(Microsoft.AspNetCore.Builder.IApplicationBuilder,System.String,System.ServiceModel.Channels.Binding)": {
+          "Lines": {
+            "42": 0,
+            "43": 0,
+            "44": 0,
+            "45": 0,
+            "46": 0,
+            "47": 0,
+            "48": 0
+          },
+          "Branches": [
+            {
+              "Line": 44,
+              "Offset": 31,
+              "EndOffset": 33,
+              "Path": 0,
+              "Ordinal": 0,
+              "Hits": 0
+            },
+            {
+              "Line": 44,
+              "Offset": 31,
+              "EndOffset": 37,
+              "Path": 1,
+              "Ordinal": 1,
+              "Hits": 0
+            }
+          ]
+        },
+        "System.Void Microsoft.AspNetCore.Builder.SOAPEndpointExtensions::.cctor()": {
+          "Lines": {
+            "21": 0
+          },
+          "Branches": []
+        }
+      }
+    },
+    "/home/lane/git/dotnetreact/DnrCore/Program.cs": {
+      "DnrCore.Program": {
+        "System.Void DnrCore.Program::Main(System.String[])": {
+          "Lines": {
+            "19": 0,
+            "20": 0,
+            "21": 0,
+            "22": 0,
+            "24": 0,
+            "25": 0,
+            "26": 0,
+            "28": 0,
+            "29": 0
+          },
+          "Branches": []
+        },
+        "Microsoft.AspNetCore.Hosting.IWebHostBuilder DnrCore.Program::CreateWebHostBuilder(System.String[])": {
+          "Lines": {
+            "32": 0,
+            "33": 0
+          },
+          "Branches": []
+        },
+        "System.Void DnrCore.Program::.cctor()": {
+          "Lines": {
+            "17": 0
+          },
+          "Branches": []
+        }
+      }
+    },
+    "/home/lane/git/dotnetreact/DnrCore/Startup.cs": {
+      "DnrCore.Startup": {
+        "Microsoft.Extensions.Configuration.IConfiguration DnrCore.Startup::get_Configuration()": {
+          "Lines": {
+            "27": 0
+          },
+          "Branches": []
+        },
+        "System.Void DnrCore.Startup::ConfigureServices(Microsoft.Extensions.DependencyInjection.IServiceCollection)": {
+          "Lines": {
+            "31": 0,
+            "32": 0,
+            "33": 0,
+            "35": 0,
+            "36": 0,
+            "39": 0,
+            "40": 0,
+            "41": 0,
+            "42": 0,
+            "43": 0
+          },
+          "Branches": [
+            {
+              "Line": 39,
+              "Offset": 60,
+              "EndOffset": 62,
+              "Path": 0,
+              "Ordinal": 0,
+              "Hits": 0
+            },
+            {
+              "Line": 39,
+              "Offset": 60,
+              "EndOffset": 85,
+              "Path": 1,
+              "Ordinal": 1,
+              "Hits": 0
+            }
+          ]
+        },
+        "System.Void DnrCore.Startup::Configure(Microsoft.AspNetCore.Builder.IApplicationBuilder,Microsoft.AspNetCore.Hosting.IHostingEnvironment)": {
+          "Lines": {
+            "47": 0,
+            "48": 0,
+            "49": 0,
+            "50": 0,
+            "51": 0,
+            "52": 0,
+            "54": 0,
+            "55": 0,
+            "56": 0,
+            "57": 0,
+            "58": 0,
+            "59": 0,
+            "60": 0,
+            "61": 0,
+            "62": 0,
+            "63": 0,
+            "64": 0,
+            "65": 0,
+            "66": 0,
+            "67": 0,
+            "69": 0,
+            "70": 0,
+            "71": 0,
+            "72": 0,
+            "73": 0,
+            "74": 0,
+            "76": 0,
+            "77": 0,
+            "78": 0,
+            "79": 0,
+            "80": 0,
+            "81": 0,
+            "82": 0,
+            "83": 0,
+            "84": 0,
+            "85": 0,
+            "87": 0
+          },
+          "Branches": [
+            {
+              "Line": 49,
+              "Offset": 50,
+              "EndOffset": 52,
+              "Path": 0,
+              "Ordinal": 0,
+              "Hits": 0
+            },
+            {
+              "Line": 49,
+              "Offset": 50,
+              "EndOffset": 63,
+              "Path": 1,
+              "Ordinal": 1,
+              "Hits": 0
+            },
+            {
+              "Line": 60,
+              "Offset": 123,
+              "EndOffset": 125,
+              "Path": 0,
+              "Ordinal": 2,
+              "Hits": 0
+            },
+            {
+              "Line": 60,
+              "Offset": 123,
+              "EndOffset": 145,
+              "Path": 1,
+              "Ordinal": 3,
+              "Hits": 0
+            },
+            {
+              "Line": 69,
+              "Offset": 192,
+              "EndOffset": 194,
+              "Path": 0,
+              "Ordinal": 4,
+              "Hits": 0
+            },
+            {
+              "Line": 69,
+              "Offset": 192,
+              "EndOffset": 217,
+              "Path": 1,
+              "Ordinal": 5,
+              "Hits": 0
+            }
+          ]
+        },
+        "System.Void DnrCore.Startup::.ctor(Microsoft.Extensions.Configuration.IConfiguration)": {
+          "Lines": {
+            "21": 0,
+            "22": 0,
+            "23": 0,
+            "24": 0,
+            "25": 0
+          },
+          "Branches": []
+        },
+        "System.Void DnrCore.Startup::.cctor()": {
+          "Lines": {
+            "20": 0
+          },
+          "Branches": []
+        }
+      },
+      "DnrCore.Startup/<>c__DisplayClass6_0": {
+        "System.Void DnrCore.Startup/<>c__DisplayClass6_0::<Configure>b__1(Microsoft.AspNetCore.SpaServices.ISpaBuilder)": {
+          "Lines": {},
+          "Branches": [
+            {
+              "Line": 80,
+              "Offset": 31,
+              "EndOffset": 33,
+              "Path": 0,
+              "Ordinal": 0,
+              "Hits": 0
+            },
+            {
+              "Line": 80,
+              "Offset": 31,
+              "EndOffset": 63,
+              "Path": 1,
+              "Ordinal": 1,
+              "Hits": 0
+            }
+          ]
+        }
+      }
+    },
+    "/home/lane/git/dotnetreact/DnrCore/Pages/Error.cshtml.cs": {
+      "DnrCore.Pages.ErrorModel": {
+        "System.String DnrCore.Pages.ErrorModel::get_RequestId()": {
+          "Lines": {
+            "14": 0
+          },
+          "Branches": []
+        },
+        "System.Boolean DnrCore.Pages.ErrorModel::get_ShowRequestId()": {
+          "Lines": {
+            "16": 0
+          },
+          "Branches": []
+        },
+        "System.Void DnrCore.Pages.ErrorModel::OnGet()": {
+          "Lines": {
+            "19": 0,
+            "20": 0,
+            "21": 0
+          },
+          "Branches": [
+            {
+              "Line": 20,
+              "Offset": 8,
+              "EndOffset": 10,
+              "Path": 0,
+              "Ordinal": 0,
+              "Hits": 0
+            },
+            {
+              "Line": 20,
+              "Offset": 8,
+              "EndOffset": 14,
+              "Path": 1,
+              "Ordinal": 1,
+              "Hits": 0
+            },
+            {
+              "Line": 20,
+              "Offset": 20,
+              "EndOffset": 22,
+              "Path": 0,
+              "Ordinal": 2,
+              "Hits": 0
+            },
+            {
+              "Line": 20,
+              "Offset": 20,
+              "EndOffset": 34,
+              "Path": 1,
+              "Ordinal": 3,
+              "Hits": 0
+            }
+          ]
+        }
+      }
+    },
+    "/home/lane/git/dotnetreact/DnrCore/Controllers/ContractDescription.cs": {
+      "DnrCore.Controllers.ContractDescription": {
+        "DnrCore.Controllers.ServiceDescription DnrCore.Controllers.ContractDescription::get_Service()": {
+          "Lines": {
+            "18": 0
+          },
+          "Branches": []
+        },
+        "System.String DnrCore.Controllers.ContractDescription::get_Name()": {
+          "Lines": {
+            "19": 0
+          },
+          "Branches": []
+        },
+        "System.String DnrCore.Controllers.ContractDescription::get_Namespace()": {
+          "Lines": {
+            "20": 0
+          },
+          "Branches": []
+        },
+        "System.Type DnrCore.Controllers.ContractDescription::get_ContractType()": {
+          "Lines": {
+            "21": 0
+          },
+          "Branches": []
+        },
+        "System.Collections.Generic.IEnumerable`1<DnrCore.Controllers.OperationDescription> DnrCore.Controllers.ContractDescription::get_Operations()": {
+          "Lines": {
+            "22": 0
+          },
+          "Branches": []
+        },
+        "System.Void DnrCore.Controllers.ContractDescription::.ctor(DnrCore.Controllers.ServiceDescription,System.Type,System.ServiceModel.ServiceContractAttribute)": {
+          "Lines": {
+            "24": 0,
+            "25": 0,
+            "26": 0,
+            "27": 0,
+            "28": 0,
+            "29": 0,
+            "31": 0,
+            "32": 0,
+            "33": 0,
+            "34": 0,
+            "35": 0,
+            "36": 0,
+            "37": 0,
+            "38": 0,
+            "39": 0,
+            "40": 0
+          },
+          "Branches": [
+            {
+              "Line": 28,
+              "Offset": 32,
+              "EndOffset": 34,
+              "Path": 0,
+              "Ordinal": 0,
+              "Hits": 0
+            },
+            {
+              "Line": 28,
+              "Offset": 32,
+              "EndOffset": 40,
+              "Path": 1,
+              "Ordinal": 1,
+              "Hits": 0
+            },
+            {
+              "Line": 29,
+              "Offset": 54,
+              "EndOffset": 56,
+              "Path": 0,
+              "Ordinal": 2,
+              "Hits": 0
+            },
+            {
+              "Line": 29,
+              "Offset": 54,
+              "EndOffset": 68,
+              "Path": 1,
+              "Ordinal": 3,
+              "Hits": 0
+            },
+            {
+              "Line": 32,
+              "Offset": 182,
+              "EndOffset": 105,
+              "Path": 1,
+              "Ordinal": 7,
+              "Hits": 0
+            },
+            {
+              "Line": 34,
+              "Offset": 160,
+              "EndOffset": 128,
+              "Path": 1,
+              "Ordinal": 5,
+              "Hits": 0
+            },
+            {
+              "Line": 34,
+              "Offset": 160,
+              "EndOffset": 162,
+              "Path": 0,
+              "Ordinal": 4,
+              "Hits": 0
+            },
+            {
+              "Line": 32,
+              "Offset": 182,
+              "EndOffset": 184,
+              "Path": 0,
+              "Ordinal": 6,
+              "Hits": 0
+            }
+          ]
+        }
+      }
+    },
+    "/home/lane/git/dotnetreact/DnrCore/Controllers/OperationDescription.cs": {
+      "DnrCore.Controllers.OperationDescription": {
+        "DnrCore.Controllers.ContractDescription DnrCore.Controllers.OperationDescription::get_Contract()": {
+          "Lines": {
+            "17": 0
+          },
+          "Branches": []
+        },
+        "System.String DnrCore.Controllers.OperationDescription::get_SoapAction()": {
+          "Lines": {
+            "18": 0
+          },
+          "Branches": []
+        },
+        "System.String DnrCore.Controllers.OperationDescription::get_ReplyAction()": {
+          "Lines": {
+            "19": 0
+          },
+          "Branches": []
+        },
+        "System.String DnrCore.Controllers.OperationDescription::get_Name()": {
+          "Lines": {
+            "20": 0
+          },
+          "Branches": []
+        },
+        "System.Reflection.MethodInfo DnrCore.Controllers.OperationDescription::get_DispatchMethod()": {
+          "Lines": {
+            "21": 0
+          },
+          "Branches": []
+        },
+        "System.Boolean DnrCore.Controllers.OperationDescription::get_IsOneWay()": {
+          "Lines": {
+            "22": 0
+          },
+          "Branches": []
+        },
+        "System.Void DnrCore.Controllers.OperationDescription::.ctor(DnrCore.Controllers.ContractDescription,System.Reflection.MethodInfo,System.ServiceModel.OperationContractAttribute)": {
+          "Lines": {
+            "24": 0,
+            "25": 0,
+            "26": 0,
+            "27": 0,
+            "28": 0,
+            "29": 0,
+            "30": 0,
+            "31": 0,
+            "32": 0
+          },
+          "Branches": [
+            {
+              "Line": 27,
+              "Offset": 24,
+              "EndOffset": 26,
+              "Path": 0,
+              "Ordinal": 0,
+              "Hits": 0
+            },
+            {
+              "Line": 27,
+              "Offset": 24,
+              "EndOffset": 33,
+              "Path": 1,
+              "Ordinal": 1,
+              "Hits": 0
+            },
+            {
+              "Line": 28,
+              "Offset": 47,
+              "EndOffset": 49,
+              "Path": 0,
+              "Ordinal": 2,
+              "Hits": 0
+            },
+            {
+              "Line": 28,
+              "Offset": 47,
+              "EndOffset": 111,
+              "Path": 1,
+              "Ordinal": 3,
+              "Hits": 0
+            }
+          ]
+        }
+      }
+    },
+    "/home/lane/git/dotnetreact/DnrCore/Controllers/SampleDataController.cs": {
+      "DnrCore.Controllers.SampleDataController": {
+        "System.Collections.Generic.IEnumerable`1<DnrCore.Controllers.SampleDataController/WeatherForecast> DnrCore.Controllers.SampleDataController::WeatherForecasts()": {
+          "Lines": {
+            "24": 0,
+            "25": 0,
+            "26": 0,
+            "27": 0,
+            "28": 0,
+            "29": 0,
+            "30": 0,
+            "31": 0,
+            "32": 0,
+            "33": 0,
+            "34": 0
+          },
+          "Branches": []
+        },
+        "System.Collections.Generic.IEnumerable`1<DnrCore.Controllers.SampleDataController/ChartData> DnrCore.Controllers.SampleDataController::GetChartData()": {
+          "Lines": {
+            "53": 0,
+            "54": 0,
+            "55": 0,
+            "56": 0,
+            "57": 0,
+            "58": 0,
+            "59": 0,
+            "60": 0,
+            "62": 0,
+            "63": 0,
+            "64": 0
+          },
+          "Branches": []
+        },
+        "System.Collections.Generic.IEnumerable`1<DnrCore.Controllers.SampleDataController/PieData> DnrCore.Controllers.SampleDataController::GetPieData()": {
+          "Lines": {
+            "81": 0,
+            "82": 0,
+            "83": 0,
+            "84": 0,
+            "85": 0,
+            "86": 0,
+            "87": 0,
+            "88": 0,
+            "89": 0,
+            "90": 0,
+            "91": 0
+          },
+          "Branches": []
+        },
+        "System.Collections.Generic.IEnumerable`1<DnrCore.Controllers.SampleDataController/LineData[]> DnrCore.Controllers.SampleDataController::GetLineDataArrays()": {
+          "Lines": {
+            "106": 0,
+            "107": 0,
+            "108": 0,
+            "109": 0
+          },
+          "Branches": []
+        },
+        "System.Collections.Generic.IEnumerable`1<DnrCore.Controllers.SampleDataController/LineData>[] DnrCore.Controllers.SampleDataController::GetLineData()": {
+          "Lines": {
+            "113": 0,
+            "114": 0,
+            "115": 0,
+            "116": 0,
+            "117": 0,
+            "118": 0,
+            "119": 0,
+            "120": 0,
+            "121": 0,
+            "122": 0,
+            "123": 0,
+            "124": 0,
+            "125": 0,
+            "126": 0,
+            "127": 0,
+            "128": 0,
+            "129": 0,
+            "130": 0,
+            "131": 0
+          },
+          "Branches": [
+            {
+              "Line": 120,
+              "Offset": 190,
+              "EndOffset": 120,
+              "Path": 1,
+              "Ordinal": 3,
+              "Hits": 0
+            },
+            {
+              "Line": 122,
+              "Offset": 135,
+              "EndOffset": 137,
+              "Path": 0,
+              "Ordinal": 0,
+              "Hits": 0
+            },
+            {
+              "Line": 122,
+              "Offset": 135,
+              "EndOffset": 161,
+              "Path": 1,
+              "Ordinal": 1,
+              "Hits": 0
+            },
+            {
+              "Line": 120,
+              "Offset": 190,
+              "EndOffset": 192,
+              "Path": 0,
+              "Ordinal": 2,
+              "Hits": 0
+            }
+          ]
+        },
+        "System.Collections.Generic.IEnumerable`1<DnrCore.Controllers.SampleDataController/ScatterData> DnrCore.Controllers.SampleDataController::GetScatterData()": {
+          "Lines": {
+            "140": 0,
+            "141": 0,
+            "142": 0,
+            "143": 0,
+            "144": 0,
+            "145": 0,
+            "146": 0,
+            "147": 0,
+            "148": 0,
+            "149": 0,
+            "150": 0,
+            "151": 0,
+            "152": 0,
+            "153": 0
+          },
+          "Branches": []
+        },
+        "System.Void DnrCore.Controllers.SampleDataController::.cctor()": {
+          "Lines": {
+            "17": 0,
+            "18": 0,
+            "19": 0,
+            "20": 0,
+            "21": 0
+          },
+          "Branches": []
+        }
+      },
+      "DnrCore.Controllers.SampleDataController/WeatherForecast": {
+        "System.String DnrCore.Controllers.SampleDataController/WeatherForecast::get_DateFormatted()": {
+          "Lines": {
+            "38": 0
+          },
+          "Branches": []
+        },
+        "System.Int32 DnrCore.Controllers.SampleDataController/WeatherForecast::get_TemperatureC()": {
+          "Lines": {
+            "39": 0
+          },
+          "Branches": []
+        },
+        "System.String DnrCore.Controllers.SampleDataController/WeatherForecast::get_Summary()": {
+          "Lines": {
+            "40": 0
+          },
+          "Branches": []
+        },
+        "System.Int32 DnrCore.Controllers.SampleDataController/WeatherForecast::get_TemperatureF()": {
+          "Lines": {
+            "45": 0,
+            "46": 0,
+            "47": 0
+          },
+          "Branches": []
+        }
+      },
+      "DnrCore.Controllers.SampleDataController/ChartData": {
+        "System.Int32 DnrCore.Controllers.SampleDataController/ChartData::get_label()": {
+          "Lines": {
+            "67": 0
+          },
+          "Branches": []
+        },
+        "System.Double DnrCore.Controllers.SampleDataController/ChartData::get_y()": {
+          "Lines": {
+            "68": 0
+          },
+          "Branches": []
+        },
+        "System.String DnrCore.Controllers.SampleDataController/ChartData::get_color()": {
+          "Lines": {
+            "69": 0
+          },
+          "Branches": []
+        },
+        "System.String DnrCore.Controllers.SampleDataController/ChartData::get_x()": {
+          "Lines": {
+            "73": 0,
+            "74": 0,
+            "75": 0
+          },
+          "Branches": []
+        }
+      },
+      "DnrCore.Controllers.SampleDataController/PieData": {
+        "System.Int32 DnrCore.Controllers.SampleDataController/PieData::get_index()": {
+          "Lines": {
+            "94": 0
+          },
+          "Branches": []
+        },
+        "System.Double DnrCore.Controllers.SampleDataController/PieData::get_value()": {
+          "Lines": {
+            "95": 0
+          },
+          "Branches": []
+        },
+        "System.String DnrCore.Controllers.SampleDataController/PieData::get_color()": {
+          "Lines": {
+            "96": 0
+          },
+          "Branches": []
+        },
+        "System.String DnrCore.Controllers.SampleDataController/PieData::get_key()": {
+          "Lines": {
+            "100": 0,
+            "101": 0,
+            "102": 0
+          },
+          "Branches": []
+        }
+      },
+      "DnrCore.Controllers.SampleDataController/LineData": {
+        "System.Int32 DnrCore.Controllers.SampleDataController/LineData::get_x()": {
+          "Lines": {
+            "134": 0
+          },
+          "Branches": []
+        },
+        "System.Int32 DnrCore.Controllers.SampleDataController/LineData::get_y()": {
+          "Lines": {
+            "135": 0
+          },
+          "Branches": []
+        }
+      },
+      "DnrCore.Controllers.SampleDataController/ScatterData": {
+        "System.String DnrCore.Controllers.SampleDataController/ScatterData::get_type()": {
+          "Lines": {
+            "156": 0
+          },
+          "Branches": []
+        },
+        "System.Int32 DnrCore.Controllers.SampleDataController/ScatterData::get_x()": {
+          "Lines": {
+            "157": 0
+          },
+          "Branches": []
+        },
+        "System.Int32 DnrCore.Controllers.SampleDataController/ScatterData::get_y()": {
+          "Lines": {
+            "158": 0
+          },
+          "Branches": []
+        }
+      }
+    },
+    "/home/lane/git/dotnetreact/DnrCore/Controllers/ServiceBodyWriter.cs": {
+      "DnrCore.Controllers.ServiceBodyWriter": {
+        "System.Void DnrCore.Controllers.ServiceBodyWriter::OnWriteBodyContents(System.Xml.XmlDictionaryWriter)": {
+          "Lines": {
+            "32": 0,
+            "33": 0,
+            "34": 0,
+            "35": 0,
+            "36": 0,
+            "37": 0
+          },
+          "Branches": []
+        },
+        "System.Void DnrCore.Controllers.ServiceBodyWriter::.ctor(System.String,System.String,System.String,System.Object)": {
+          "Lines": {
+            "23": 0,
+            "24": 0,
+            "25": 0,
+            "26": 0,
+            "27": 0,
+            "28": 0,
+            "29": 0
+          },
+          "Branches": []
+        }
+      }
+    },
+    "/home/lane/git/dotnetreact/DnrCore/Controllers/ServiceDescription.cs": {
+      "DnrCore.Controllers.ServiceDescription": {
+        "System.Type DnrCore.Controllers.ServiceDescription::get_ServiceType()": {
+          "Lines": {
+            "20": 0
+          },
+          "Branches": []
+        },
+        "System.Collections.Generic.IEnumerable`1<DnrCore.Controllers.ContractDescription> DnrCore.Controllers.ServiceDescription::get_Contracts()": {
+          "Lines": {
+            "21": 0
+          },
+          "Branches": []
+        },
+        "System.Collections.Generic.IEnumerable`1<DnrCore.Controllers.OperationDescription> DnrCore.Controllers.ServiceDescription::get_Operations()": {
+          "Lines": {
+            "22": 0
+          },
+          "Branches": [
+            {
+              "Line": 22,
+              "Offset": 12,
+              "EndOffset": 14,
+              "Path": 0,
+              "Ordinal": 0,
+              "Hits": 0
+            },
+            {
+              "Line": 22,
+              "Offset": 12,
+              "EndOffset": 37,
+              "Path": 1,
+              "Ordinal": 1,
+              "Hits": 0
+            }
+          ]
+        },
+        "System.Void DnrCore.Controllers.ServiceDescription::.ctor(System.Type)": {
+          "Lines": {
+            "24": 0,
+            "25": 0,
+            "26": 0,
+            "27": 0,
+            "29": 0,
+            "31": 0,
+            "32": 0,
+            "33": 0,
+            "34": 0,
+            "35": 0,
+            "36": 0,
+            "37": 0,
+            "38": 0,
+            "39": 0,
+            "40": 0,
+            "41": 0,
+            "42": 0
+          },
+          "Branches": [
+            {
+              "Line": 31,
+              "Offset": 177,
+              "EndOffset": 56,
+              "Path": 1,
+              "Ordinal": 3,
+              "Hits": 0
+            },
+            {
+              "Line": 34,
+              "Offset": 151,
+              "EndOffset": 99,
+              "Path": 1,
+              "Ordinal": 1,
+              "Hits": 0
+            },
+            {
+              "Line": 34,
+              "Offset": 151,
+              "EndOffset": 153,
+              "Path": 0,
+              "Ordinal": 0,
+              "Hits": 0
+            },
+            {
+              "Line": 31,
+              "Offset": 177,
+              "EndOffset": 179,
+              "Path": 0,
+              "Ordinal": 2,
+              "Hits": 0
+            }
+          ]
+        },
+        "System.Void DnrCore.Controllers.ServiceDescription::.cctor()": {
+          "Lines": {
+            "19": 0
+          },
+          "Branches": []
+        }
+      }
+    },
+    "/home/lane/git/dotnetreact/DnrCore/CalculatorService.cs": {
+      "CalculatorNameSpace.CalculatorService": {
+        "System.Double CalculatorNameSpace.CalculatorService::Add(System.Double,System.Double)": {
+          "Lines": {
+            "29": 0,
+            "30": 0,
+            "31": 0,
+            "32": 0
+          },
+          "Branches": []
+        },
+        "System.Double CalculatorNameSpace.CalculatorService::Divide(System.Double,System.Double)": {
+          "Lines": {
+            "33": 0
+          },
+          "Branches": []
+        },
+        "System.Double CalculatorNameSpace.CalculatorService::Multiply(System.Double,System.Double)": {
+          "Lines": {
+            "34": 0
+          },
+          "Branches": []
+        },
+        "System.Double CalculatorNameSpace.CalculatorService::Subtract(System.Double,System.Double)": {
+          "Lines": {
+            "35": 0
+          },
+          "Branches": []
+        },
+        "System.Void CalculatorNameSpace.CalculatorService::.ctor()": {
+          "Lines": {
+            "22": 0,
+            "23": 0,
+            "24": 0,
+            "25": 0,
+            "26": 0,
+            "27": 0
+          },
+          "Branches": []
+        },
+        "System.Void CalculatorNameSpace.CalculatorService::.cctor()": {
+          "Lines": {
+            "21": 0
+          },
+          "Branches": []
+        }
+      }
+    }
+  },
+  "DnrCore.Views.dll": {
+    "/home/lane/git/dotnetreact/DnrCore/Pages/Error.cshtml": {
+      "DnrCore.Pages.Pages_Error/<ExecuteAsync>d__0": {
+        "System.Void DnrCore.Pages.Pages_Error/<ExecuteAsync>d__0::MoveNext()": {
+          "Lines": {
+            "4": 0,
+            "10": 0,
+            "11": 0,
+            "13": 0,
+            "15": 0
+          },
+          "Branches": []
+        }
+      }
+    }
+  }
+}
