@@ -1,4 +1,21 @@
-**Demonstrates .NET application leveraging WCF for SOAP service: ICalculatorService
+##What is this?
+
+This is a demonstration of several technologies that probably should not share the same space.  But they do.
+
+I needed a space to practice development work unrelated to my job.  My job doesn't consistently provide the kind of work I enjoy.  It is not always challenging.
+
+And then it is challenging, just like that.
+
+Anyway ...
+
+##DOT Net on lynux is a real thing
+
+See [the web site](https://docs.microsoft.com/en-us/dotnet/core/)
+
+Specifically for linux users [see] (https://docs.microsoft.com/en-us/dotnet/core/linux-prerequisites?tabs=netcore21)
+
+
+Demonstrates .NET application leveraging WCF for SOAP service: ICalculatorService
 
 Some details about CalculatorService and maybe a [link](./DnrCore/CalculatorService.cs)
 
