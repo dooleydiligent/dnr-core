@@ -29,4 +29,3 @@ Demonstrates .NET application leveraging WCF for SOAP service: ICalculatorServic
 Some details about CalculatorService and maybe a [link](./DnrCore/CalculatorService.cs)
 
 ---
-
