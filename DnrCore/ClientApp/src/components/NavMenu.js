@@ -6,7 +6,10 @@ import './NavMenu.css';
 
 export class NavMenu extends Component {
   displayName = NavMenu.name
-
+  constructor(props) {
+    super(props);
+  }
+  
   render() {
     return (
         <Panel>
@@ -34,9 +37,9 @@ export class NavMenu extends Component {
                     <Glyphicon glyph='education' /> Our Backyard
                   </NavItem>
                 </LinkContainer>
-                <LinkContainer to={'/fetchdata'}>
+                <LinkContainer to={'/resume'} >
                   <NavItem>
-                    <Glyphicon glyph='th-list' /> Fetch data
+                    <Glyphicon glyph='th-list' /> A Resume
                   </NavItem>
                 </LinkContainer>
               </Nav>

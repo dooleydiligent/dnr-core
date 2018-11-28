@@ -234,11 +234,35 @@ td:hover {
 }
 #inputArea {
   height: 48px;
-  color: blaci;
   background: white;
   font-weight: 900;
 }
 
 td {
   font-weight: 900;
+}
+
+#clear {
+  color: black;
+  bacground: white;
+}
+iframe {
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+a:hover {
+  color: white;
+  font-weight: 900;
+}
+a:link {  
+  text-decoration: none;
+}
+a {
+  color: white;
+}
+
+a:visited {
+  color: white;
 }
