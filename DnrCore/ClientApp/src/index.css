@@ -244,7 +244,7 @@ td {
 
 #clear {
   color: black;
-  bacground: white;
+  background: white;
 }
 iframe {
   margin: 0;
@@ -252,17 +252,29 @@ iframe {
   border: none;
 }
 
-a:hover {
-  color: white;
+#legend {
   font-weight: 900;
-}
-a:link {  
-  text-decoration: none;
-}
-a {
-  color: white;
+  font-size: 16px;
+  background: white;
+  color: black;
+  position: absolute;
+  top: 90%;
 }
 
-a:visited {
-  color: white;
+a.clear:link {
+  font-color: white;
+  font-weight: 900;
+  text-decoration: none;
 }
+a.clear:visited {
+  color: gray;
+  text-decoration: none;
+  font-weight: 900;
+}
+
+a.clear:hover {
+  color: white;
+  text-decoration: none;
+  font-weight: 900;
+}
+

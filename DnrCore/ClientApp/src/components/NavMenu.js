@@ -6,17 +6,18 @@ import './NavMenu.css';
 
 export class NavMenu extends Component {
   displayName = NavMenu.name
-  constructor(props) {
-    super(props);
-  }
-  
+
   render() {
     return (
-        <Panel>
+        <div>
+          <Panel>
+          <Panel.Heading>
           <Navbar inverse fixedTop fluid collapseOnSelect>
             <Navbar.Header>
               <Navbar.Brand>
-                <Link to={'/'}>.NET + React</Link>
+                <div>
+                  <Link className="clear" to={'/'}>.NET + React</Link> | <Glyphicon glyph="inbox" /> <a className="clear" href="https://bitbucket.org/laneholcombe/dnrcore/src/master/">Source</a>
+                </div>
               </Navbar.Brand>
               <Navbar.Toggle />
             </Navbar.Header>
@@ -45,7 +46,12 @@ export class NavMenu extends Component {
               </Nav>
             </Navbar.Collapse>
           </Navbar>
-        </Panel>
+        </Panel.Heading>
+        <Panel.Body className="legend">
+          
+        </Panel.Body>
+      </Panel>
+      </div>
     );
   }
 }
