@@ -1,10 +1,10 @@
-import React from 'react';
-import { Panel } from 'react-bootstrap';
+import React from "react";
+import { Panel } from "react-bootstrap";
 
 import { BaseComponent } from "./base/BaseComponent";
 
 export class Counter extends BaseComponent {
-  displayName = Counter.name
+  displayName = Counter.name;
 
   constructor(props) {
     super(props);
@@ -26,11 +26,18 @@ export class Counter extends BaseComponent {
         <Panel>
           <Panel.Heading>Deep in the woods of Micanopy</Panel.Heading>
           <Panel.Body>
-            <video autoPlay controls width={this.state.width} height={this.state.height} >
-              <source src="feathered.mp4"/>
+            <video
+              autoPlay
+              controls
+              width={this.state.width}
+              height={this.state.height}
+            >
+              <source src="feathered.mp4" />
             </video>
           </Panel.Body>
-          <Panel.Footer>We got a motion-activated camera and Joe put it in the yard.</Panel.Footer>
+          <Panel.Footer>
+            We got a motion-activated camera and Joe put it in the yard.
+          </Panel.Footer>
         </Panel>
       </div>
     );
@@ -41,4 +48,3 @@ export class Counter extends BaseComponent {
 //        <p>This is a simple example of a React component.</p>
 //        <p>Current count: <strong>{this.state.currentCount}</strong></p>
 //        <button onClick={this.incrementCounter}>Increment</button>
-

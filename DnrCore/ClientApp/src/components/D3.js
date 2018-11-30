@@ -1,11 +1,21 @@
-import React from 'react';
-import { Col, Grid, MenuItem, Nav, NavDropdown, NavItem, Panel, Row, Tab, } from 'react-bootstrap';
+import React from "react";
+import {
+  Col,
+  Grid,
+  MenuItem,
+  Nav,
+  NavDropdown,
+  NavItem,
+  Panel,
+  Row,
+  Tab
+} from "react-bootstrap";
 
 import { AreaChart } from "react-easy-chart";
-import { BarChart } from "react-easy-chart"; 
+import { BarChart } from "react-easy-chart";
 import { Legend } from "react-easy-chart";
 import { LineChart } from "react-easy-chart";
-import { PieChart } from "react-easy-chart"; 
+import { PieChart } from "react-easy-chart";
 import { ScatterplotChart } from "react-easy-chart";
 
 import { BaseComponent } from "./base/BaseComponent";
@@ -19,23 +29,23 @@ export class D3 extends BaseComponent {
   constructor(props) {
     super(props);
 
-    this.mouseOverHandler=this.mouseOverHandler.bind(this);
-    this.mouseOutHandler=this.mouseOutHandler.bind(this);
-    this.mouseMoveHandler=this.mouseMoveHandler.bind(this);
+    this.mouseOverHandler = this.mouseOverHandler.bind(this);
+    this.mouseOutHandler = this.mouseOutHandler.bind(this);
+    this.mouseMoveHandler = this.mouseMoveHandler.bind(this);
     this.buttonClick = this.buttonClick.bind(this);
     this.getPieData = this.getPieData.bind(this);
     this.getLineData = this.getLineData.bind(this);
     this.getScatterData = this.getScatterData.bind(this);
-    
+
     this.state = this.addState({
       data: [],
       linedata: [],
       piedata: [],
       scatterdata: [],
       loading: true,
-      tooltip: { show: false}
+      tooltip: { show: false }
     });
-    
+
     this.buttonClick();
     this.getPieData();
     this.getLineData();
@@ -73,7 +83,7 @@ export class D3 extends BaseComponent {
     fetch("api/SampleData/GetChartData")
       .then(response => response.json())
       .then(data => {
-//        console.log(`chartData ${JSON.stringify(data)}`);
+        //        console.log(`chartData ${JSON.stringify(data)}`);
         let state = this.state;
         state.data = data;
         state.loading = false;
@@ -83,40 +93,40 @@ export class D3 extends BaseComponent {
   getPieData() {
     console.log(`getPieData()`);
     fetch(`api/SampleData/getPieData`)
-    .then(response => response.json())
-    .then(data => {
-//      console.log(`pieData ${JSON.stringify(data)}`);
-      let state = this.state;
-      state.piedata = data;
-      state.loading = false;
-      this.setState(state);
-    });
+      .then(response => response.json())
+      .then(data => {
+        //      console.log(`pieData ${JSON.stringify(data)}`);
+        let state = this.state;
+        state.piedata = data;
+        state.loading = false;
+        this.setState(state);
+      });
   }
   getLineData() {
     console.log(`getLineData()`);
     fetch(`api/SampleData/getLineData`)
-    .then(response => response.json())
-    .then(data => {
-//      console.log(`lineData ${JSON.stringify(data)}`);
-      let state = this.state;
-      state.linedata = data;
-      state.loading = false;
-      this.setState(state);      
-    })
+      .then(response => response.json())
+      .then(data => {
+        //      console.log(`lineData ${JSON.stringify(data)}`);
+        let state = this.state;
+        state.linedata = data;
+        state.loading = false;
+        this.setState(state);
+      });
   }
   getScatterData() {
     console.log(`getScatterData()`);
     fetch(`api/SampleData/getScatterData`)
-    .then(response => response.json())
-    .then(data => {
-//      console.log(`scatterData ${JSON.stringify(data)}`);
-      let state = this.state;
-      state.scatterdata = data;
-      state.loading = false;
-      this.setState(state);      
-    })
+      .then(response => response.json())
+      .then(data => {
+        //      console.log(`scatterData ${JSON.stringify(data)}`);
+        let state = this.state;
+        state.scatterdata = data;
+        state.loading = false;
+        this.setState(state);
+      });
   }
-  
+
   render() {
     return (
       <div>
@@ -128,7 +138,7 @@ export class D3 extends BaseComponent {
               <Nav bsStyle="tabs">
                 <NavItem eventKey="first">Bar Chart</NavItem>
                 <NavItem eventKey="second">Pie Chart</NavItem>
-                <NavDropdown eventKey="3" title="Dropdown" >
+                <NavDropdown eventKey="3" title="Dropdown">
                   <MenuItem eventKey="3.1">Line Chart</MenuItem>
                   <MenuItem eventKey="3.2">Area Chart</MenuItem>
                   <MenuItem eventKey="3.3">Scatter Plot</MenuItem>
@@ -140,153 +150,229 @@ export class D3 extends BaseComponent {
             <Col sm={12}>
               <Tab.Content animation>
                 <Tab.Pane eventKey="first">
-                <Panel>
-                  <Panel.Heading>Click the 'Refresh' button to see the values change</Panel.Heading>
-                  <Panel.Body>
-                        <BarChart 
-                          axes
-                          axisLabels={{x: 'https://rma-consulting.github.io/react-easy-chart/bar-chart/index.html', y: 'None' }}
-                          colorBars
-                          height={this.state.height * .8}
-                          width={this.state.width * .8}
-                          data={ this.state.data }
-                          margin={{top: 10, right: 0, bottom: 30, left: 50}}
-                          yAxisOri entRight
-                          mouseOverHandler={this.mouseOverHandler}
-                          mouseOutHandler={this.mouseOutHandler}
-                          mouseMoveHandler={this.mouseMoveHandler}
-                        />
-                        <Legend data={this.state.data} dataId={'label'} horizontal />
-                        {this.state.tooltip.show &&
-                          <div style={{ position: "absolute", left: this.state.tooltip.left }}>{this.state.tooltip.tip}</div>
-                        }
+                  <Panel>
+                    <Panel.Heading>
+                      Click the 'Refresh' button to see the values change
+                    </Panel.Heading>
+                    <Panel.Body>
+                      <BarChart
+                        axes
+                        axisLabels={{
+                          x:
+                            "https://rma-consulting.github.io/react-easy-chart/bar-chart/index.html",
+                          y: "None"
+                        }}
+                        colorBars
+                        height={this.state.height * 0.8}
+                        width={this.state.width * 0.8}
+                        data={this.state.data}
+                        margin={{ top: 10, right: 0, bottom: 30, left: 50 }}
+                        yAxisOri
+                        entRight
+                        mouseOverHandler={this.mouseOverHandler}
+                        mouseOutHandler={this.mouseOutHandler}
+                        mouseMoveHandler={this.mouseMoveHandler}
+                      />
+                      <Legend
+                        data={this.state.data}
+                        dataId={"label"}
+                        horizontal
+                      />
+                      {this.state.tooltip.show && (
+                        <div
+                          style={{
+                            position: "absolute",
+                            left: this.state.tooltip.left
+                          }}
+                        >
+                          {this.state.tooltip.tip}
+                        </div>
+                      )}
                     </Panel.Body>
                     <Panel.Footer>
-                     <Grid>
-                          <Row className="show-grid">
-                            <Col sm={6} md={3}>
-                                <button onClick={this.buttonClick}>Refresh</button>
-                            </Col>
-                            <Col sm={6} md={3}>
-                              <label><a target='_new' href='https://rma-consulting.github.io/react-easy-chart/bar-chart/index.html'>More information</a></label>
-                            </Col>
-                          </Row>
+                      <Grid>
+                        <Row className="show-grid">
+                          <Col sm={6} md={3}>
+                            <button onClick={this.buttonClick}>Refresh</button>
+                          </Col>
+                          <Col sm={6} md={3}>
+                            <label>
+                              <a
+                                target="_new"
+                                href="https://rma-consulting.github.io/react-easy-chart/bar-chart/index.html"
+                              >
+                                More information
+                              </a>
+                            </label>
+                          </Col>
+                        </Row>
                       </Grid>
                     </Panel.Footer>
                   </Panel>
                 </Tab.Pane>
                 <Tab.Pane eventKey="second">
-                <Panel>
-                  <Panel.Heading>Click the 'Refresh' button to see the values change</Panel.Heading>
-                  <Panel.Body>
-                        <PieChart
-                          labels
-                          size={ this.state.height * .8 }
-                          data={ this.state.piedata }
-                        />
-                        <Legend data={this.state.piedata} dataId={'key'} horizontal/>
-                  </Panel.Body>
+                  <Panel>
+                    <Panel.Heading>
+                      Click the 'Refresh' button to see the values change
+                    </Panel.Heading>
+                    <Panel.Body>
+                      <PieChart
+                        labels
+                        size={this.state.height * 0.8}
+                        data={this.state.piedata}
+                      />
+                      <Legend
+                        data={this.state.piedata}
+                        dataId={"key"}
+                        horizontal
+                      />
+                    </Panel.Body>
                     <Panel.Footer>
-                       <Grid>
-                          <Row className="show-grid">
-                            <Col sm={6} md={3}>
-                                <button onClick={this.getPieData}>Refresh</button>
-                            </Col>
-                            <Col sm={6} md={3}>
-                              <label><a target='_new' href='https://rma-consulting.github.io/react-easy-chart/pie-chart/index.html'>More information</a></label>
-                            </Col>
-                          </Row>
+                      <Grid>
+                        <Row className="show-grid">
+                          <Col sm={6} md={3}>
+                            <button onClick={this.getPieData}>Refresh</button>
+                          </Col>
+                          <Col sm={6} md={3}>
+                            <label>
+                              <a
+                                target="_new"
+                                href="https://rma-consulting.github.io/react-easy-chart/pie-chart/index.html"
+                              >
+                                More information
+                              </a>
+                            </label>
+                          </Col>
+                        </Row>
                       </Grid>
                     </Panel.Footer>
                   </Panel>
                 </Tab.Pane>
                 <Tab.Pane eventKey="3.1">
                   <Panel>
-                    <Panel.Heading>Click the 'Refresh' button to see the values change</Panel.Heading>
+                    <Panel.Heading>
+                      Click the 'Refresh' button to see the values change
+                    </Panel.Heading>
                     <Panel.Body>
-                    <LineChart 
-                      axes
-                      axisLabels={{x: 'X Axis', y: 'Y Axis'}}
-                      interpolate={'cardinal'}
-                      yType={'text'}
-                      xType={'text'}
-                      width={this.state.width * .8 }
-                      height={this.state.height * .8}
-                      grid
-                      data={ this.state.linedata }
-                    />
-                    <Legend data={this.state.linedata} dataId={'x'} horizontal />
-                  </Panel.Body>
+                      <LineChart
+                        axes
+                        axisLabels={{ x: "X Axis", y: "Y Axis" }}
+                        interpolate={"cardinal"}
+                        yType={"text"}
+                        xType={"text"}
+                        width={this.state.width * 0.8}
+                        height={this.state.height * 0.8}
+                        grid
+                        data={this.state.linedata}
+                      />
+                      <Legend
+                        data={this.state.linedata}
+                        dataId={"x"}
+                        horizontal
+                      />
+                    </Panel.Body>
                     <Panel.Footer>
-                       <Grid>
-                          <Row className="show-grid">
-                            <Col sm={6} md={3}>
-                                <button onClick={this.getLineData}>Refresh</button>
-                            </Col>
-                            <Col sm={6} md={3}>
-                              <label><a target='_new' href='https://rma-consulting.github.io/react-easy-chart/line-chart/index.html'>More information</a></label>
-                            </Col>
-                          </Row>
+                      <Grid>
+                        <Row className="show-grid">
+                          <Col sm={6} md={3}>
+                            <button onClick={this.getLineData}>Refresh</button>
+                          </Col>
+                          <Col sm={6} md={3}>
+                            <label>
+                              <a
+                                target="_new"
+                                href="https://rma-consulting.github.io/react-easy-chart/line-chart/index.html"
+                              >
+                                More information
+                              </a>
+                            </label>
+                          </Col>
+                        </Row>
                       </Grid>
                     </Panel.Footer>
                   </Panel>
                 </Tab.Pane>
                 <Tab.Pane eventKey="3.2">
                   <Panel>
-                    <Panel.Heading>Click the 'Refresh' button to see the values change</Panel.Heading>
+                    <Panel.Heading>
+                      Click the 'Refresh' button to see the values change
+                    </Panel.Heading>
                     <Panel.Body>
-                    <AreaChart
-                      axes
-                      axisLabels={{x: 'X Axis', y: 'Y Axis'}}
-                      interpolate={'cardinal'}
-                      yType={'text'}
-                      xType={'text'}
-                      width={this.state.width * .8 }
-                      height={this.state.height * .8}
-                      grid
-                      data={ this.state.linedata }
-                    />
-                  </Panel.Body>
+                      <AreaChart
+                        axes
+                        axisLabels={{ x: "X Axis", y: "Y Axis" }}
+                        interpolate={"cardinal"}
+                        yType={"text"}
+                        xType={"text"}
+                        width={this.state.width * 0.8}
+                        height={this.state.height * 0.8}
+                        grid
+                        data={this.state.linedata}
+                      />
+                    </Panel.Body>
                     <Panel.Footer>
-                       <Grid>
-                          <Row className="show-grid">
-                            <Col sm={6} md={3}>
-                                <button onClick={this.getLineData}>Refresh</button>
-                            </Col>
-                            <Col sm={6} md={3}>
-                              <label><a target='_new' href='https://rma-consulting.github.io/react-easy-chart/area-chart/index.html'>More information</a></label>
-                            </Col>
-                          </Row>
+                      <Grid>
+                        <Row className="show-grid">
+                          <Col sm={6} md={3}>
+                            <button onClick={this.getLineData}>Refresh</button>
+                          </Col>
+                          <Col sm={6} md={3}>
+                            <label>
+                              <a
+                                target="_new"
+                                href="https://rma-consulting.github.io/react-easy-chart/area-chart/index.html"
+                              >
+                                More information
+                              </a>
+                            </label>
+                          </Col>
+                        </Row>
                       </Grid>
                     </Panel.Footer>
                   </Panel>
-                  </Tab.Pane>
+                </Tab.Pane>
                 <Tab.Pane eventKey="3.3">
                   <Panel>
-                    <Panel.Heading>Click the 'Refresh' button to see the values change</Panel.Heading>
+                    <Panel.Heading>
+                      Click the 'Refresh' button to see the values change
+                    </Panel.Heading>
                     <Panel.Body>
-                  <ScatterplotChart 
-                    axes
-                    axisLabels={{x: 'The x Axis', y: 'The y Axis'}}
-                    dotRadius={10}
-                    grid
-                    verticalGrid
-                    yAxisOrientRight
-                    height={this.state.height * .7}
-                    width={this.state.width * .8}
-                    data={ this.state.scatterdata } />
-                <Legend data={this.state.scatterdata} dataId={'x'} horizontal />
-                  </Panel.Body>
+                      <ScatterplotChart
+                        axes
+                        axisLabels={{ x: "The x Axis", y: "The y Axis" }}
+                        dotRadius={10}
+                        grid
+                        verticalGrid
+                        yAxisOrientRight
+                        height={this.state.height * 0.7}
+                        width={this.state.width * 0.8}
+                        data={this.state.scatterdata}
+                      />
+                      <Legend
+                        data={this.state.scatterdata}
+                        dataId={"x"}
+                        horizontal
+                      />
+                    </Panel.Body>
                     <Panel.Footer>
-                       <Grid>
-                          <Row className="show-grid">
-                            <Col sm={6} md={3}>
-                                <button onClick={this.getScatterData}>Refresh</button>
-                            </Col>
-                            <Col sm={6} md={3}>
-                              <label><a target='_new' href='https://rma-consulting.github.io/react-easy-chart/scatterplot-chart/index.html'>More information</a></label>
-                            </Col>
-                          </Row>
+                      <Grid>
+                        <Row className="show-grid">
+                          <Col sm={6} md={3}>
+                            <button onClick={this.getScatterData}>
+                              Refresh
+                            </button>
+                          </Col>
+                          <Col sm={6} md={3}>
+                            <label>
+                              <a
+                                target="_new"
+                                href="https://rma-consulting.github.io/react-easy-chart/scatterplot-chart/index.html"
+                              >
+                                More information
+                              </a>
+                            </label>
+                          </Col>
+                        </Row>
                       </Grid>
                     </Panel.Footer>
                   </Panel>
