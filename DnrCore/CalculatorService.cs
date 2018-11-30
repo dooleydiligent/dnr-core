@@ -14,35 +14,31 @@ using System.Reflection;
 using System.ServiceModel;
 using log4net.Config;
 
-namespace CalculatorNameSpace
-  {
-    public class CalculatorService : ICalculatorService
-    {
-      static readonly log4net.ILog Log = log4net.LogManager.GetLogger(typeof(CalculatorService));
-      public CalculatorService() {
-        var dnrcore = Assembly.GetEntryAssembly();
-        log4net.Repository.ILoggerRepository logRepository = log4net.LogManager.GetRepository(dnrcore);
-        XmlConfigurator.Configure(logRepository, new FileInfo("log4net.xml"));
-        Log.DebugFormat("CalculatorService().  DnrCore is {0}", dnrcore);
-      }
-      public double Add(double x, double y)
-      {
-        Log.Debug("Add ...");
-        return x + y;
-      }
-      public double Divide(double x, double y) => x / y;
-      public double Multiply(double x, double y) => x * y;
-      public double Subtract(double x, double y) => x - y;
+namespace CalculatorNameSpace {
+  public class CalculatorService : ICalculatorService {
+    static readonly log4net.ILog Log = log4net.LogManager.GetLogger (typeof (CalculatorService));
+    public CalculatorService () {
+      var dnrcore = Assembly.GetEntryAssembly ();
+      log4net.Repository.ILoggerRepository logRepository = log4net.LogManager.GetRepository (dnrcore);
+      XmlConfigurator.Configure (logRepository, new FileInfo ("log4net.xml"));
+      Log.DebugFormat ("CalculatorService().  DnrCore is {0}", dnrcore);
     }
+    public double Add (double x, double y) {
+      Log.Debug ("Add ...");
+      return x + y;
+    }
+    public double Divide (double x, double y) => x / y;
+    public double Multiply (double x, double y) => x * y;
+    public double Subtract (double x, double y) => x - y;
+  }
 
-    [ServiceContract(Namespace = "http://joeandlane.com/")]
-    // Document it.  
-    // [WsdlDocumentation("The ICalculatorService contract performs basic calculation services.")]
-    public interface ICalculatorService
-    {
-      [OperationContract] double Add(double x, double y);
-      [OperationContract] double Subtract(double x, double y);
-      [OperationContract] double Multiply(double x, double y);
-      [OperationContract] double Divide(double x, double y);
-    }
+  [ServiceContract (Namespace = "http://joeandlane.com/")]
+  // Document it.  
+  // [WsdlDocumentation("The ICalculatorService contract performs basic calculation services.")]
+  public interface ICalculatorService {
+    [OperationContract] double Add (double x, double y);
+    [OperationContract] double Subtract (double x, double y);
+    [OperationContract] double Multiply (double x, double y);
+    [OperationContract] double Divide (double x, double y);
+  }
 }

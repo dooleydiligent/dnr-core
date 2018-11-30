@@ -10,10 +10,8 @@ using System;
 using System.Reflection;
 using System.ServiceModel;
 
-namespace DnrCore.Controllers
-{
-  public class OperationDescription
-  {
+namespace DnrCore.Controllers {
+  public class OperationDescription {
     public ContractDescription Contract { get; private set; }
     public string SoapAction { get; private set; }
     public string ReplyAction { get; private set; }
@@ -21,8 +19,7 @@ namespace DnrCore.Controllers
     public MethodInfo DispatchMethod { get; private set; }
     public bool IsOneWay { get; private set; }
 
-    public OperationDescription(ContractDescription contract, MethodInfo operationMethod, OperationContractAttribute contractAttribute)
-    {
+    public OperationDescription (ContractDescription contract, MethodInfo operationMethod, OperationContractAttribute contractAttribute) {
       Contract = contract;
       Name = contractAttribute.Name ?? operationMethod.Name;
       SoapAction = contractAttribute.Action ?? $"{contract.Namespace.TrimEnd('/')}/{contract.Name}/{Name}";
