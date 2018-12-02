@@ -34,14 +34,6 @@ namespace DnrCore
     public void ConfigureServices(IServiceCollection services)
     {
       System.Console.WriteLine("\nConfigureServices\n");
-      /*
-      ILoggerFactory loggerFactory = services.BuildServiceProvider().GetService<ILoggerFactory>();
-      loggerFactory.AddLog4Net();
-      loggerFactory.AddDebug();
-      Log = loggerFactory.CreateLogger(typeof(Startup));
-      loggerFactory.AddLog4Net("Level.Debug");
-      Log4NetLogger l = new Log4NetLogger();
-      */
       System.Console.WriteLine("Debug: {0}", Log.IsDebugEnabled);
       System.Console.WriteLine("Info: {0}", Log.IsInfoEnabled);
       System.Console.WriteLine("Warn: {0}", Log.IsWarnEnabled);
@@ -49,12 +41,6 @@ namespace DnrCore
       System.Console.WriteLine("Fatal: {0}", Log.IsFatalEnabled);
 
       System.Console.WriteLine("Log is {0}", Log);
-
-      Log.Debug("D: ConfigureServices");
-      Log.Error("E: ConfigureServices");
-      Log.Info("I: ConfigureServices");
-      Log.Warn("W: ConfigureServices");
-      Log.Fatal("F: ConfigureServices");
 
       services.TryAddSingleton<CalculatorService>();
 
@@ -70,9 +56,6 @@ namespace DnrCore
     public void Configure(IApplicationBuilder app, IHostingEnvironment env)
     {
       System.Console.WriteLine("\nStartup.Configure()\n");
-      // loggerFactory.AddLog4Net();
-      // loggerFactory.AddDebug();
-      // Log = loggerFactory.CreateLogger(typeof(Startup));
       Log.InfoFormat("Configure [ app: {0}, env: {1} ]", app, env);
 
       app.UseMiddleware<Middleware>();

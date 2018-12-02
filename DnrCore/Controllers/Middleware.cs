@@ -14,7 +14,6 @@ using Microsoft.Extensions.Logging;
 
 namespace DnrCore.Controllers
 {
-  // You may need to install the Microsoft.AspNetCore.Http.Abstractions package into your project
   public class Middleware
   {
     private readonly RequestDelegate _next;
@@ -91,9 +90,9 @@ namespace DnrCore.Controllers
       PathString requestPath = request.Path;
       QueryString queryString = request.QueryString;
 
-      // LogFormat: remoteip:localip:localport:method:querystring:contentType:contentLength:headers:body
-      Log.DebugFormat("Request: {0}:{1}:{2}:{3}:{4}:{5}:{6}:[{7}]:{8}",
-      remoteIpAddress, localIpAddress, localPort, requestMethod, queryString, contentType, contentLength, stringBuilder.ToString(), "body");
+      // LogFormat: remoteip:localip:localport:method:querystring:contentType:contentLength:headers
+      Log.DebugFormat("Request: {0}:{1}:{2}:{3}:{4}:{5}:{6}:[{7}]",
+      remoteIpAddress, localIpAddress, localPort, requestMethod, queryString, contentType, contentLength, stringBuilder.ToString());
     }
 
     private async Task<string> LogRequest(HttpRequest request)
