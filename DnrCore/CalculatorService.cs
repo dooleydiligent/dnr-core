@@ -18,9 +18,10 @@ namespace CalculatorNameSpace {
   public class CalculatorService : ICalculatorService {
     static readonly log4net.ILog Log = log4net.LogManager.GetLogger (typeof (CalculatorService));
     public CalculatorService () {
+      // Todo: reduce this expensive configuration
       var dnrcore = Assembly.GetEntryAssembly ();
       log4net.Repository.ILoggerRepository logRepository = log4net.LogManager.GetRepository (dnrcore);
-      XmlConfigurator.Configure (logRepository, new FileInfo ("log4net.xml"));
+      XmlConfigurator.Configure (logRepository, new FileInfo ("log4net.config"));
       Log.DebugFormat ("CalculatorService().  DnrCore is {0}", dnrcore);
     }
     public double Add (double x, double y) {

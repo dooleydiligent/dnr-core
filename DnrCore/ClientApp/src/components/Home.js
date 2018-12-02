@@ -178,9 +178,15 @@ export class Home extends Component {
     );
   }
   getResult(xmlString) {
+    console.log(`parsing ${xmlString}`);
     let xml = new XMLParser().parseFromString(xmlString);
     let result = xml.getElementsByTagName(this.state.SOAPAction + "Result")[0];
-    return result.value;
+    if (!!result) {
+      console.log(`result is ${result}`);
+      return result.value;
+    } else {
+      return NaN;
+    }
   }
   calculate = e => {
     // Method: POST
@@ -199,8 +205,10 @@ export class Home extends Component {
         }`
       }
     };
+    console.log(`Outgoing request: ${JSON.stringify(options)}`);
     fetch("/CalculatorService.svc", options)
       .then(response => {
+        console.log(`received a response`);
         return response.text();
       })
       .then(data => {

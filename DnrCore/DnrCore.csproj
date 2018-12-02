@@ -8,7 +8,7 @@
     <SpaRoot>ClientApp\</SpaRoot>
     <DefaultItemExcludes>$(DefaultItemExcludes);$(SpaRoot)node_modules\**</DefaultItemExcludes>
     <PackageVersion>0.0.2</PackageVersion>
-    <Authors>lane.holcombe@mindtree.com</Authors>
+    <Authors>lane@joeandlane.com</Authors>
     <Owners>lane holcombe</Owners>
     <PackageId>DnrCore</PackageId>
     <PackageTags>dotnet react d3</PackageTags>
@@ -23,12 +23,12 @@
     <PackageReference Include="Microsoft.AspNetCore.App" Version="2.1.1" />
     <PackageReference Include="Microsoft.AspNetCore.Razor.Design" Version="2.1.2" PrivateAssets="All" />
     <PackageReference Include="Microsoft.AspNetCore.SpaServices.Extensions" Version="2.1.1" />
-    <PackageReference Include="log4net" Version="2.0.8" />
     <PackageReference Include="Microsoft.AspNetCore.Http.Abstractions" Version="2.1.1" />
     <PackageReference Include="System.ServiceModel.Primitives" Version="4.5.3" />
     <PackageReference Include="System.ServiceModel.Http" Version="4.5.3" />
     <PackageReference Include="Microsoft.AspNetCore.StaticFiles" Version="2.1.1" />
     <PackageReference Include="NuGet.Build.Packaging" Version="0.2.0" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Log4Net.AspNetCore" Version="2.2.6" />
     <PackageReference Include="SoapCore" Version="0.9.9" />
   </ItemGroup>
 
@@ -50,16 +50,9 @@
     <None Remove="ClientApp\src\index.js" />
     <None Remove="ClientApp\src\registerServiceWorker.js" />
     <None Remove="ClientApp\log.log" />
-    <None Remove="ClientApp\src\components\Counter.js" />
-    <None Remove="ClientApp\src\components\D3.js" />
-    <None Remove="ClientApp\src\components\FetchData.js" />
-    <None Remove="ClientApp\src\components\Graph.jsx" />
-    <None Remove="ClientApp\src\components\Home.js" />
-    <None Remove="ClientApp\src\components\Layout.js" />
-    <None Remove="ClientApp\src\components\NavMenu.css" />
-    <None Remove="ClientApp\src\components\NavMenu.js" />
-    <None Remove="ClientApp\src\components\tools.jsx" />
     <None Remove="dnrcore.log.1" />
+    <None Remove="ClientApp\src\components\Resume.js" />
+    <None Remove="dnrcore.log.2" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="ClientApp\src\components\" />
@@ -71,6 +64,17 @@
     <Compile Remove="Controllers\SOAPEndpointMiddleware.cs" />
     <Compile Remove="util\MetaBodyWriter.cs" />
     <Compile Remove="Controllers\SOAPEndpointExtensions.cs" />
+    <Compile Remove="Controllers\Logger.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <Content Update="log4net.config">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="System.ServiceModel">
+      <HintPath>..\..\..\..\..\..\usr\lib\mono\2.0-api\System.ServiceModel.dll</HintPath>
+    </Reference>
   </ItemGroup>
   <Target Name="DebugEnsureNodeEnv" BeforeTargets="Build" Condition=" '$(Configuration)' == 'Debug' And !Exists('$(SpaRoot)node_modules') ">
     <!-- Ensure Node.js is installed -->

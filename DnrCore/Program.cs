@@ -12,24 +12,25 @@ using Microsoft.Extensions.Logging;
 
 namespace DnrCore
 {
-    public class Program
+  public class Program
+  {
+    static readonly log4net.ILog Log = log4net.LogManager.GetLogger(typeof(Program));
+    public static void Main(string[] args)
     {
-        static readonly log4net.ILog Log = log4net.LogManager.GetLogger(typeof(Startup));
-        public static void Main(string[] args)
-        {
-            var dnrcore = Assembly.GetEntryAssembly();
-            log4net.Repository.ILoggerRepository logRepository = log4net.LogManager.GetRepository(dnrcore);
-            XmlConfigurator.Configure(logRepository, new FileInfo("log4net.xml"));
-            
-            Log.Debug("============================================================");
-            Log.Debug("============================================================");
-            Log.DebugFormat("Startup.  DnrCore is {0}", dnrcore);
+      var dnrcore = Assembly.GetEntryAssembly();
+      log4net.Repository.ILoggerRepository logRepository = log4net.LogManager.GetRepository(dnrcore);
+      // log4net.Util.LogLog.InternalDebugging = true;
 
-            CreateWebHostBuilder(args).Build().Run();
-        }
+      XmlConfigurator.Configure(logRepository, new FileInfo("log4net.config"));
 
-        public static IWebHostBuilder CreateWebHostBuilder(string[] args) =>
-            WebHost.CreateDefaultBuilder(args)
-                .UseStartup<Startup>();
+      Log.Debug("============================================================");
+      Log.DebugFormat("Entrypoint.  DnrCore is {0}", dnrcore);
+
+      CreateWebHostBuilder(args).Build().Run();
     }
+
+    public static IWebHostBuilder CreateWebHostBuilder(string[] args) =>
+        WebHost.CreateDefaultBuilder(args)
+            .UseStartup<Startup>();
+  }
 }
