@@ -1,36 +1,40 @@
-using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-using System.Reflection;
-using System.Threading.Tasks;
-using log4net.Config;
-using Microsoft.AspNetCore;
-using Microsoft.AspNetCore.Hosting;
-using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.Logging;
+using CoreWCF;
+using CoreWCF.Configuration;
+using System.ServiceModel.Channels;
+using Microsoft.AspNetCore.Builder;
+using Microsoft.Extensions.DependencyInjection;
+using CalculatorNameSpace;
 
-namespace DnrCore
+var builder = WebApplication.CreateBuilder(args);
+
+// Add CoreWCF services and transports
+builder.Services.AddServiceModelServices();
+
+// Register Calculator service
+builder.Services.AddSingleton<ICalculatorService, CalculatorService>();
+
+// Controllers (optional for SPA)
+builder.Services.AddControllers();
+
+// SPA static files configuration
+builder.Services.AddSpaStaticFiles(configuration => { configuration.RootPath = "wwwroot/ClientApp"; });
+
+var app = builder.Build();
+
+app.UseStaticFiles();
+app.UseSpaStaticFiles();
+app.UseRouting();
+
+// Map CoreWCF endpoints
+app.UseServiceModel(builder =>
 {
-  public class Program
-  {
-    static readonly log4net.ILog Log = log4net.LogManager.GetLogger(typeof(Program));
-    public static void Main(string[] args)
-    {
-      var dnrcore = Assembly.GetEntryAssembly();
-      log4net.Repository.ILoggerRepository logRepository = log4net.LogManager.GetRepository(dnrcore);
-      // log4net.Util.LogLog.InternalDebugging = true;
+    builder.AddService<CalculatorService>();
+    builder.AddServiceEndpoint<CalculatorService, ICalculatorService>(
+        new BasicHttpBinding(),
+        "/CalculatorService.svc");
+});
 
-      XmlConfigurator.Configure(logRepository, new FileInfo("log4net.config"));
+// SPA fallback
+app.MapFallbackToFile("ClientApp/index.html");
 
-      Log.Debug("============================================================");
-      Log.DebugFormat("Entrypoint.  DnrCore is {0}", dnrcore);
-
-      CreateWebHostBuilder(args).Build().Run();
-    }
-
-    public static IWebHostBuilder CreateWebHostBuilder(string[] args) =>
-        WebHost.CreateDefaultBuilder(args)
-            .UseStartup<Startup>();
-  }
-}
+app.Run();

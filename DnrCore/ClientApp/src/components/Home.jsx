@@ -1,7 +1,7 @@
 import React, { Component } from "react";
 import XMLParser from "react-xml-parser";
 import { Col } from "react-bootstrap";
-import { Panel } from "react-bootstrap";
+// import { Panel } from "react-bootstrap";
 
 export class Home extends Component {
   static defaultProps = {
@@ -235,9 +235,9 @@ export class Home extends Component {
   render() {
     return (
       <div>
-        <Panel>
-          <Panel.Heading>A SOAP based application</Panel.Heading>
-          <Panel.Body>
+        <div>
+          <h3>A SOAP based application</h3>
+          <div>
             <div>
               <Col sm={6}>
                 <h1>Calculator</h1>
@@ -245,8 +245,8 @@ export class Home extends Component {
               </Col>
               <Col sm={6}> {this.genCalc()} </Col>
             </div>
-          </Panel.Body>
-          <Panel.Footer>
+          </div>
+          <div class="footer">
             <input
               type="checkbox"
               onChange={this.showHideWsdl}
@@ -255,8 +255,8 @@ export class Home extends Component {
             &nbsp;
             <label>Show WSDL</label>
             <div>{!!this.state.showWsdl ? this.wsdl : ""}</div>
-          </Panel.Footer>
-        </Panel>
+          </div>
+        </div>
       </div>
     );
   }
