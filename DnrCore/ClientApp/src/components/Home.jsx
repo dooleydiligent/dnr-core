@@ -1,29 +1,22 @@
 import React, { Component } from "react";
 import XMLParser from "react-xml-parser";
-import { Col } from "react-bootstrap";
-// import { Panel } from "react-bootstrap";
 
 export class Home extends Component {
-  static defaultProps = {
-    className: "layout",
-    isDraggable: false,
-    isResizable: false,
-    items: 5,
-    rowHeight: 20,
-
-    onLayoutChange: () => {},
-    cols: 4
-  };
-  displayName = Home.name;
   constructor(props) {
     super(props);
+    this.state = {
+      value1: "",
+      value2: "",
+      SOAPAction: "",
+      result: null,
+      showWsdl: false
+    };
     this.calculate = this.calculate.bind(this);
     this.generateSoap = this.generateSoap.bind(this);
     this.onChangeOperation = this.onChangeOperation.bind(this);
     this.onValueChange = this.onValueChange.bind(this);
     this.getResult = this.getResult.bind(this);
     this.genCalc = this.genCalc.bind(this);
-    this.state = { showWsdl: false };
   }
 
   submitkey = e => {
@@ -72,9 +65,10 @@ export class Home extends Component {
     }
     this.setState(state);
   };
+
   genCalc() {
     return (
-      <div id="calculator" ref="calculator" onKeyPress={this.cKeyPress}>
+      <div id="calculator">
         <div id="answerArea">
           <p id="answer">
             {this.state.result
@@ -84,7 +78,6 @@ export class Home extends Component {
               : 0}
           </p>
         </div>
-
         <div id="inputArea">
           {this.state.value2 ? this.state.value2 : this.state.value1}
         </div>
@@ -136,40 +129,18 @@ export class Home extends Component {
     );
   }
 
-  componentWillMount() {
-    let state = this.state;
-    state.value1 = "";
-    state.value2 = "";
-    state.SOAPAction = "";
-    this.setState(state);
-  }
-  componentDidMount() {
-    let options = {
-      method: "Get",
-      headers: {
-        "Content-type": "text/xml",
-        Accept: "text/xml"
-      }
-    };
-    fetch("/CalculatorService.svc?wsdl", options)
-      .then(response => {
-        return response.text();
-      })
-      .then(data => {
-        this.wsdl = data;
-      });
-  }
   onValueChange = e => {
-    let state = this.state;
+    const state = this.state;
     state[e.target.name] = e.target.value;
     this.setState(state);
   };
+
   generateSoap() {
     return (
-      '<?xml version="1.0" encoding="utf-8"?>' +
-      '<s:Envelope xmlns:s="http://schemas.xmlsoap.org/soap/envelope/">' +
+      "<?xml version=\"1.0\" encoding=\"utf-8\"?>" +
+      "<s:Envelope xmlns:s=\"http://schemas.xmlsoap.org/soap/envelope/\">" +
       "<s:Body>" +
-      `<${this.state.SOAPAction} xmlns="http://joeandlane.com/">` +
+      `<${this.state.SOAPAction} xmlns=\"http://joeandlane.com/\">` +
       `<x>${this.state.value1}</x>` +
       `<y>${this.state.value2}</y>` +
       `</${this.state.SOAPAction}>` +
@@ -177,42 +148,28 @@ export class Home extends Component {
       "</s:Envelope>"
     );
   }
+
   getResult(xmlString) {
-    console.log(`parsing ${xmlString}`);
-    let xml = new XMLParser().parseFromString(xmlString);
-    let result = xml.getElementsByTagName(this.state.SOAPAction + "Result")[0];
-    if (!!result) {
-      console.log(`result is ${result}`);
-      return result.value;
-    } else {
-      return NaN;
-    }
+    const xml = new XMLParser().parseFromString(xmlString);
+    const result = xml.getElementsByTagName(this.state.SOAPAction + "Result")[0];
+    return result ? result.value : NaN;
   }
+
   calculate = e => {
-    // Method: POST
-    // content-type: text/xml
-    // accept: text/xml
-    // SOAPAction = this.state.SOAPAction
-    let soapRequest = this.generateSoap();
-    let options = {
+    const soapRequest = this.generateSoap();
+    const options = {
       method: "POST",
       body: soapRequest,
       headers: {
         "Content-type": "text/xml",
         Accept: "text/xml",
-        SOAPAction: `http://joeandlane.com/ICalculatorService/${
-          this.state.SOAPAction
-        }`
+        SOAPAction: `http://joeandlane.com/ICalculatorService/${this.state.SOAPAction}`
       }
     };
-    console.log(`Outgoing request: ${JSON.stringify(options)}`);
     fetch("/CalculatorService.svc", options)
-      .then(response => {
-        console.log(`received a response`);
-        return response.text();
-      })
+      .then(r => r.text())
       .then(data => {
-        let state = this.state;
+        const state = this.state;
         state.result = this.getResult(data);
         state.value1 = "";
         state.value2 = "";
@@ -220,14 +177,16 @@ export class Home extends Component {
         this.setState(state);
       });
   };
+
   showHideWsdl = e => {
     const state = this.state;
     state.showWsdl = !state.showWsdl;
     this.setState(state);
   };
+
   onChangeOperation = e => {
-    let index = e.nativeEvent.target.selectedIndex;
-    let state = this.state;
+    const index = e.nativeEvent.target.selectedIndex;
+    const state = this.state;
     state.SOAPAction = e.nativeEvent.target[index].text;
     this.setState(state);
   };
@@ -235,28 +194,8 @@ export class Home extends Component {
   render() {
     return (
       <div>
-        <div>
-          <h3>A SOAP based application</h3>
-          <div>
-            <div>
-              <Col sm={6}>
-                <h1>Calculator</h1>
-                <p>Demonstrates SOAP client/server</p>
-              </Col>
-              <Col sm={6}> {this.genCalc()} </Col>
-            </div>
-          </div>
-          <div class="footer">
-            <input
-              type="checkbox"
-              onChange={this.showHideWsdl}
-              defaultChecked={this.state.showWsdl}
-            />
-            &nbsp;
-            <label>Show WSDL</label>
-            <div>{!!this.state.showWsdl ? this.wsdl : ""}</div>
-          </div>
-        </div>
+        <h3>A SOAP based application</h3>
+        <div>{this.genCalc()}</div>
       </div>
     );
   }

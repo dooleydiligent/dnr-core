@@ -28,5 +28,9 @@ Demonstrates .NET application leveraging WCF for SOAP service: ICalculatorServic
 
 Some details about CalculatorService and maybe a [link](./DnrCore/CalculatorService.cs)
 
-And back to [the demo](http://ec2-52-91-85-216.compute-1.amazonaws.com/)
+<!-- TODO:
+Add code fences to show how to build the application outside of podman and show how to build with podman
+-->
+
+To [the demo](http://localhost:8080/)
 ---

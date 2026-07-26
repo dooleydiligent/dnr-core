@@ -7,17 +7,18 @@ using CalculatorNameSpace;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add CoreWCF services and transports
+// CoreWCF services
 builder.Services.AddServiceModelServices();
-
-// Register Calculator service
 builder.Services.AddSingleton<ICalculatorService, CalculatorService>();
 
-// Controllers (optional for SPA)
+// Controllers for potential future API
 builder.Services.AddControllers();
 
-// SPA static files configuration
-builder.Services.AddSpaStaticFiles(configuration => { configuration.RootPath = "wwwroot/ClientApp"; });
+// SPA static files
+builder.Services.AddSpaStaticFiles(configuration =>
+{
+    configuration.RootPath = "wwwroot/ClientApp";
+});
 
 var app = builder.Build();
 
@@ -25,7 +26,6 @@ app.UseStaticFiles();
 app.UseSpaStaticFiles();
 app.UseRouting();
 
-// Map CoreWCF endpoints
 app.UseServiceModel(builder =>
 {
     builder.AddService<CalculatorService>();
@@ -34,7 +34,15 @@ app.UseServiceModel(builder =>
         "/CalculatorService.svc");
 });
 
-// SPA fallback
-app.MapFallbackToFile("ClientApp/index.html");
+// SPA middleware
+app.UseSpa(spa =>
+{
+    spa.Options.SourcePath = "ClientApp";
+    if (app.Environment.IsDevelopment())
+    {
+        // During development, proxy to Vite dev server
+        spa.UseProxyToSpaDevelopmentServer("http://localhost:5173");
+    }
+});
 
 app.Run();
