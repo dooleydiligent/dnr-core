@@ -1,4 +1,6 @@
-##What is this?
+## What is this?
+
+- Late 2018 ... 
 
 This is a demonstration of several technologies that probably should not share the same space.  But they do.
 
@@ -8,7 +10,7 @@ And then it is challenging, just like that.
 
 Anyway ...
 
-##DOT Net on lynux is a real thing
+## DOT Net on lynux is a real thing
 
 See [the Microsoft web site](https://docs.microsoft.com/en-us/dotnet/core/)
 
@@ -28,9 +30,17 @@ Demonstrates .NET application leveraging WCF for SOAP service: ICalculatorServic
 
 Some details about CalculatorService and maybe a [link](./DnrCore/CalculatorService.cs)
 
-<!-- TODO:
-Add code fences to show how to build the application outside of podman and show how to build with podman
--->
+## Update 2026
+This demonstration has taken on new life since my day job now involves helping teams convert to .NET 8 and 10.  Who ever whould have guessed?
 
+Build
+```
+podman  build -t dnrcore  . -f Dockerfile --no-cache 
+```
+Run
+```
+podman run -it -p 8080:8080 dnrcore
+
+```
 To [the demo](http://localhost:8080/)
 ---
