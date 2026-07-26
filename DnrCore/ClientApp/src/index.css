@@ -73,16 +73,16 @@ input[type="number"] {
   position: relative;
   width: 300px;
   background: white;
-  height: 30px;
+  height: 60px;
   padding: 10px;
   overflow: hidden;
   box-sizing: border-box;
 }
 #answer {
-  color: gray;
+  color: black;
   font-family: Lato;
-  font-weight: 300;
-  font-size: 16px;
+  font-weight: 900 !important;
+  font-size: 48px !important;
   overflow: hidden;
   position: absolute;
   right: 0;

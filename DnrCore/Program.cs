@@ -1,36 +1,48 @@
-using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-using System.Reflection;
-using System.Threading.Tasks;
-using log4net.Config;
-using Microsoft.AspNetCore;
-using Microsoft.AspNetCore.Hosting;
-using Microsoft.Extensions.Configuration;
-using Microsoft.Extensions.Logging;
+using CoreWCF;
+using CoreWCF.Configuration;
+using System.ServiceModel.Channels;
+using Microsoft.AspNetCore.Builder;
+using Microsoft.Extensions.DependencyInjection;
+using CalculatorNameSpace;
 
-namespace DnrCore
+var builder = WebApplication.CreateBuilder(args);
+
+// CoreWCF services
+builder.Services.AddServiceModelServices();
+builder.Services.AddSingleton<ICalculatorService, CalculatorService>();
+
+// Controllers for potential future API
+builder.Services.AddControllers();
+
+// SPA static files
+builder.Services.AddSpaStaticFiles(configuration =>
 {
-  public class Program
-  {
-    static readonly log4net.ILog Log = log4net.LogManager.GetLogger(typeof(Program));
-    public static void Main(string[] args)
+    configuration.RootPath = "wwwroot/ClientApp";
+});
+
+var app = builder.Build();
+
+app.UseStaticFiles();
+app.UseSpaStaticFiles();
+app.UseRouting();
+
+app.UseServiceModel(builder =>
+{
+    builder.AddService<CalculatorService>();
+    builder.AddServiceEndpoint<CalculatorService, ICalculatorService>(
+        new BasicHttpBinding(),
+        "/CalculatorService.svc");
+});
+
+// SPA middleware
+app.UseSpa(spa =>
+{
+    spa.Options.SourcePath = "ClientApp";
+    if (app.Environment.IsDevelopment())
     {
-      var dnrcore = Assembly.GetEntryAssembly();
-      log4net.Repository.ILoggerRepository logRepository = log4net.LogManager.GetRepository(dnrcore);
-      // log4net.Util.LogLog.InternalDebugging = true;
-
-      XmlConfigurator.Configure(logRepository, new FileInfo("log4net.config"));
-
-      Log.Debug("============================================================");
-      Log.DebugFormat("Entrypoint.  DnrCore is {0}", dnrcore);
-
-      CreateWebHostBuilder(args).Build().Run();
+        // During development, proxy to Vite dev server
+        spa.UseProxyToSpaDevelopmentServer("http://localhost:5173");
     }
+});
 
-    public static IWebHostBuilder CreateWebHostBuilder(string[] args) =>
-        WebHost.CreateDefaultBuilder(args)
-            .UseStartup<Startup>();
-  }
-}
+app.Run();
